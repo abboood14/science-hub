@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Science Hub</title>
+
+<style>
+:root{
+  --bg:#070b16;
+  --card:#10182b;
+  --text:#f5f7ff;
+  --muted:#aab4cc;
+  --accent:#66d9ff;
+  --accent2:#9b7cff;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#111d3b 0,#070b16 45%);
+  color:var(--text);
+  line-height:1.6;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 7%;
+  background:rgba(7,11,22,.9);
+  border-bottom:1px solid #26304b;
+}
+
+.logo{
+  font-size:1.4rem;
+  font-weight:800;
+}
+
+.logo span{
+  color:var(--accent);
+}
+
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:22px;
+  font-weight:bold;
+}
+
+nav a:hover{
+  color:white;
+}
+
+.hero{
+  min-height:78vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:80px 7%;
+  position:relative;
+  overflow:hidden;
+}
+
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(50px);
+  opacity:.35;
+}
+
+.o1{
+  width:260px;
+  height:260px;
+  background:#1bcfff;
+  top:10%;
+  left:8%;
+}
+
+.o2{
+  width:300px;
+  height:300px;
+  background:#8c5cff;
+  bottom:5%;
+  right:5%;
+}
+
+.hero > *{
+  position:relative;
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 14px;
+  border:1px solid #30405f;
+  border-radius:999px;
+  color:var(--accent);
+  background:#0d1427;
+}
+
+.hero h1{
+  font-size:clamp(3rem,9vw,6.5rem);
+  line-height:.95;
+  margin:20px 0;
+}
+
+.hero h1 span{
+  color:var(--accent);
+}
+
+.hero p{
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+  font-size:1.1rem;
+}
+
+.buttons{
+  margin-top:30px;
+}
+
+.btn{
+  display:inline-block;
+  padding:13px 20px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:800;
+  margin:5px;
+}
+
+.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#06101b;
+}
+
+.secondary{
+  border:1px solid #34415e;
+  color:white;
+}
+
+section{
+  padding:75px 7%;
+  scroll-margin-top:80px;
+}
+
+.section-head{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 35px;
+}
+
+.section-head h2{
+  font-size:2.4rem;
+}
+
+.section-head p{
+  color:var(--muted);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card{
+  background:linear-gradient(180deg,rgba(20,31,55,.95),rgba(12,18,34,.95));
+  border:1px solid #273653;
+  border-radius:18px;
+  padding:28px;
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  border-color:#5575a8;
+  box-shadow:0 18px 50px rgba(0,0,0,.3);
+}
+
+.icon{
+  font-size:2.7rem;
+}
+
+.card h3{
+  margin:12px 0 7px;
+  font-size:1.45rem;
+}
+
+.card p{
+  color:var(--muted);
+}
+
+.card a{
+  display:inline-block;
+  margin-top:18px;
+  color:var(--accent);
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.facts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.fact{
+  padding:22px;
+  background:#0e1629;
+  border:1px solid #263553;
+  border-radius:14px;
+}
+
+.fact strong{
+  display:block;
+  font-size:2rem;
+  color:var(--accent);
+}
+
+.quiz{
+  max-width:760px;
+  margin:auto;
+  background:#0f172b;
+  border:1px solid #2b3b5c;
+  border-radius:18px;
+  padding:30px;
+}
+
+.question{
+  font-size:1.2rem;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.answers{
+  display:grid;
+  gap:10px;
+}
+
+.answers button{
+  background:#17223b;
+  color:white;
+  border:1px solid #34435f;
+  padding:14px;
+  border-radius:10px;
+  text-align:left;
+  cursor:pointer;
+  font-size:1rem;
+}
+
+.answers button:hover{
+  background:#223152;
+}
+
+.result{
+  margin-top:18px;
+  font-weight:bold;
+  min-height:25px;
+}
+
+footer{
+  text-align:center;
+  padding:35px;
+  color:#8995b1;
+  border-top:1px solid #202c47;
+}
+
+@media(max-width:800px){
+  nav a{
+    display:none;
+  }
+
+  .grid,
+  .facts{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    min-height:70vh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    SCIENCE<span>HUB</span> 🔬
+  </div>
+
+  <div>
+    <a href="#subjects">Subjects</a>
+    <a href="#facts">Facts</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+<header class="hero">
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<div>
+
+<div class="badge">
+EXPLORE • LEARN • DISCOVER
+</div>
+
+<h1>
+The World of <span>Science</span>
+</h1>
+
+<p>
+Discover how the universe works through Physics, Chemistry, and Biology — all in one place.
+</p>
+
+<div class="buttons">
+<a class="btn primary" href="#subjects">
+Explore Subjects
+</a>
+
+<a class="btn secondary" href="#quiz">
+Take a Quiz
+</a>
+</div>
+
+</div>
+</header>
+
+
+<section id="subjects">
+
+<div class="section-head">
+<h2>Three Worlds of Science</h2>
+
+<p>
+Choose a subject and start exploring.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+
+<div class="icon">⚛️</div>
+
+<h3>Physics</h3>
+
+<p>
+Explore motion, forces, energy, electricity, waves, and the mysteries of space.
+</p>
+
+<a href="#physics">
+Learn Physics →
+</a>
+
+</article>
+
+
+<article class="card">
+
+<div class="icon">🧪</div>
+
+<h3>Chemistry</h3>
+
+<p>
+Discover atoms, elements, reactions, molecules, and the chemistry behind everyday life.
+</p>
+
+<a href="#chemistry">
+Learn Chemistry →
+</a>
+
+</article>
+
+
+<article class="card">
+
+<div class="icon">🧬</div>
+
+<h3>Biology</h3>
+
+<p>
+Study cells, genetics, ecosystems, animals, plants, and the amazing human body.
+</p>
+
+<a href="#biology">
+Learn Biology →
+</a>
+
+</article>
+
+</div>
+</section>
+
+
+<section id="physics">
+
+<div class="section-head">
+
+<h2>⚛️ Physics</h2>
+
+<p>
+The science of matter, energy, motion, and forces.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Motion & Forces</h3>
+
+<p>
+Learn how forces change the motion of objects and why objects accelerate.
+</p>
+</div>
+
+
+<div class="card">
+<h3>Energy</h3>
+
+<p>
+Explore kinetic, potential, thermal, electrical, and other forms of energy.
+</p>
+</div>
+
+
+<div class="card">
+<h3>Space</h3>
+
+<p>
+Travel from planets to stars and galaxies while learning how gravity shapes the universe.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<section id="chemistry">
+
+<div class="section-head">
+
+<h2>🧪 Chemistry</h2>
+
+<p>
+The science of substances and how they transform.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Atoms</h3>
+
+<p>
+Meet protons, neutrons, and electrons — the building blocks of matter.
+</p>
+</div>
+
+
+<div class="card">
+<h3>Elements</h3>
+
+<p>
+Explore the periodic table and discover what makes each element unique.
+</p>
+</div>
+
+
+<div class="card">
+<h3>Reactions</h3>
+
+<p>
+See how substances combine, break apart, and form new substances.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<section id="biology">
+
+<div class="section-head">
+
+<h2>🧬 Biology</h2>
+
+<p>
+The science of living things.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Cells</h3>
+
+<p>
+Discover the tiny structures that make up every living organism.
+</p>
+</div>
+
+
+<div class="card">
+<h3>Genetics</h3>
+
+<p>
+Learn how DNA stores biological information and how traits are inherited.
+</p>
+</div>
+
+
+<div class="card">
+<h3>Ecosystems</h3>
+
+<p>
+Explore how organisms interact with each other and their environments.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<section id="facts">
+
+<div class="section-head">
+
+<h2>Quick Science Facts</h2>
+
+<p>
+A few facts to spark your curiosity.
+</p>
+
+</div>
+
+<div class="facts">
+
+<div class="fact">
+<strong>~300,000 km/s</strong>
+Speed of light in a vacuum.
+</div>
+
+<div class="fact">
+<strong>118</strong>
+Known chemical elements.
+</div>
+
+<div class="fact">
+<strong>DNA</strong>
+Stores biological instructions in living organisms.
+</div>
+
+</div>
+</section>
+
+
+<section id="quiz">
+
+<div class="section-head">
+
+<h2>🧠 Mini Science Quiz</h2>
+
+<p>
+Test yourself.
+</p>
+
+</div>
+
+<div class="quiz">
+
+<div class="question" id="question"></div>
+
+<div class="answers" id="answers"></div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+</section>
+
+
+<footer>
+© 2026 Science Hub • Built for curious minds 🔬
+</footer>
+
+
+<script>
+
+const questions = [
+
+{
+q:"Which force keeps planets in orbit around the Sun?",
+a:["Friction","Gravity","Magnetism","Buoyancy"],
+c:1
+},
+
+{
+q:"What is the chemical symbol for oxygen?",
+a:["Ox","O","Og","C"],
+c:1
+},
+
+{
+q:"What molecule carries genetic information?",
+a:["ATP","Water","DNA","Glucose"],
+c:2
+}
+
+];
+
+let current = 0;
+
+function loadQuestion(){
+
+document.getElementById("question").textContent =
+questions[current].q;
+
+document.getElementById("result").textContent = "";
+
+const box =
+document.getElementById("answers");
+
+box.innerHTML = "";
+
+questions[current].a.forEach((answer,index)=>{
+
+const button =
+document.createElement("button");
+
+button.textContent = answer;
+
+button.onclick = function(){
+
+const result =
+document.getElementById("result");
+
+if(index === questions[current].c){
+
+result.textContent = "✅ Correct!";
+
+setTimeout(function(){
+
+current =
+(current + 1) % questions.length;
+
+loadQuestion();
+
+},700);
+
+}else{
+
+result.textContent =
+"❌ Not quite. Try again!";
+
+}
+
+};
+
+box.appendChild(button);
+
+});
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
